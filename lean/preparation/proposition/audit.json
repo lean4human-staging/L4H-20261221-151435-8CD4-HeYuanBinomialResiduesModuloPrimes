@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero remains a possible residue. The old counterexample with r equal to p is outside both directions.",
+      "clause": "scope",
+      "conclusion": "Some positive index attains the residue exactly when a positive index strictly below the stated exponential bound attains it.",
+      "definitions": "Nat.choose implements the unshifted binomial coefficient. Both indices start at one and remainders use the same prime.",
+      "dependencies": "The statement uses natural powers, remainders and binomial coefficients from Mathlib, with no result imported from another proof.",
+      "hypotheses": "The residue inequality governs both directions of the membership test. Coprimality follows from primality and nondivisibility.",
+      "nonvacuity": "Take a equal to three, b equal to one and p equal to two. The first index already attains residue one.",
+      "quantifiers": "All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p.",
+      "scope_and_credit": "He and Yuan ask for the set in Problem 3.6. The finite test is the formalization's proposed characterization, not a theorem attributed to that paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "729d2c0214b158bce5a7fd24a2b8d23cb5c3378451b260743d6c1679284ed4fe",
+  "repository": "lean4human-staging/L4H-20261221-151435-8CD4-HeYuanBinomialResiduesModuloPrimes",
+  "reviewer_operation": "site-review-jfEG5PFMMiZDGemuMIr-CPVXHgFPqu1_p7FDZUaDQ00",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "He and Yuan ask for the set in Problem 3.6. The finite test is the formalization's proposed characterization, not a theorem attributed to that paper. All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p. Some positive index attains the residue exactly when a positive index strictly below the stated exponential bound attains it. Zero remains a possible residue. The old counterexample with r equal to p is outside both directions.",
+  "source_digest": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff",
+  "target_id": "proposition"
+}
