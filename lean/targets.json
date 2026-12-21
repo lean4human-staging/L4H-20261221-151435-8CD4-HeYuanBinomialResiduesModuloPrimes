@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "dc9a6175d5e5c1d7a09270e6f37690e2620e18fd9521cb3fac46d97710923174",
-      "source": {
-        "revision": "cd0ffc74b5ca3a1880e2bddbb7e914009a5005ba",
-        "path": "README.md",
-        "sha256": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff",
-        "authors": [
-          "Yuqing He",
-          "Pingzhi Yuan"
-        ],
-        "locator": "Problem Three dot Six on printed page four hundred thirty-eight. The definition is at the beginning of Section Three on the preceding page.",
-        "prior_credit": "He and Yuan establish multiplicative closure and occurrence of zero in Section Three. Their Theorem Three dot Eight and Propositions Three dot Nine and Three dot Ten identify parameter families in which every residue occurs. The introduction credits Vsemirnov with examples in which the residue set is proper. An independent review for this import derived a finite membership criterion covering every admissible triple. The derivation uses Lucas’s theorem, recalled in Lemma Two dot One, and counts the states of digitwise multiplication in the prime base. Membership is equivalent to occurrence at a positive index strictly below the prime raised to twice the product of the prime and the two index multipliers. The Lean proof of the full classification is pending."
-      },
       "reading": {
         "en": {
           "statement": "Let $a>b>0$ be integers and let $p$ be a prime with $p\\nmid a$. With both shifts zero, He and Yuan write\n$$\nA(a,b)=\\left\\{\\binom{an}{bn}\\bmod p : n\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\nDetermine $A(a,b)$ for every such triple $(a,b,p)$ by proving the following finite classification for each integer $0\\le r<p$.\n$$\nr\\in A(a,b)\n\\quad\\Longleftrightarrow\\quad\n\\exists m\\in\\mathbb{Z}_{>0}\\;\\left(m<p^{2abp}\\ \\land\\ \\binom{am}{bm}\\equiv r\\pmod p\\right).\n$$",
@@ -36,7 +23,44 @@
           "title": "He 与 Yuan 关于二项式系数模素数的剩余类问题",
           "value": "有限成员判据确定每组允许的二项式指标与素数模数所对应的完整剩余类集合，也覆盖论文所处理参数族之外的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero remains a possible residue. The old counterexample with r equal to p is outside both directions.",
+        "correspondence": {
+          "conclusion": "Some positive index attains the residue exactly when a positive index strictly below the stated exponential bound attains it.",
+          "correspondence": "All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p. The residue inequality governs both directions of the membership test. Coprimality follows from primality and nondivisibility.",
+          "definitions": "Nat.choose implements the unshifted binomial coefficient. Both indices start at one and remainders use the same prime.",
+          "hypotheses": "The residue inequality governs both directions of the membership test. Coprimality follows from primality and nondivisibility.",
+          "reviewer": "site-review-jfEG5PFMMiZDGemuMIr-CPVXHgFPqu1_p7FDZUaDQ00",
+          "scope": "He and Yuan ask for the set in Problem 3.6. The finite test is the formalization's proposed characterization, not a theorem attributed to that paper.",
+          "source_statement": "Let $a>b>0$ be integers and let $p$ be a prime with $p\\nmid a$. With both shifts zero, He and Yuan write\n$$\nA(a,b)=\\left\\{\\binom{an}{bn}\\bmod p : n\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\nDetermine $A(a,b)$ for every such triple $(a,b,p)$ by proving the following finite classification for each integer $0\\le r<p$.\n$$\nr\\in A(a,b)\n\\quad\\Longleftrightarrow\\quad\n\\exists m\\in\\mathbb{Z}_{>0}\\;\\left(m<p^{2abp}\\ \\land\\ \\binom{am}{bm}\\equiv r\\pmod p\\right).\n$$"
+        },
+        "dependencies": "The statement uses natural powers, remainders and binomial coefficients from Mathlib, with no result imported from another proof.",
+        "domains": "All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p.",
+        "evidence": {
+          "audit_sha256": "8601a8fbe759ae97985f0d221ebd105b82371e8676bd26e52555eff03016f079",
+          "owner_pull_request": 1,
+          "proposal_sha256": "729d2c0214b158bce5a7fd24a2b8d23cb5c3378451b260743d6c1679284ed4fe"
+        },
+        "nonvacuity": "Take a equal to three, b equal to one and p equal to two. The first index already attains residue one.",
+        "preparer": "site-publication-cd0ffc74b5ca3a1880e2bddbb7e914009a5005ba",
+        "reviewer": "site-review-jfEG5PFMMiZDGemuMIr-CPVXHgFPqu1_p7FDZUaDQ00",
+        "source_sha256": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff",
+        "target_digest": "dc9a6175d5e5c1d7a09270e6f37690e2620e18fd9521cb3fac46d97710923174"
+      },
+      "source": {
+        "authors": [
+          "Yuqing He",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Problem Three dot Six on printed page four hundred thirty-eight. The definition is at the beginning of Section Three on the preceding page.",
+        "path": "README.md",
+        "prior_credit": "He and Yuan establish multiplicative closure and occurrence of zero in Section Three. Their Theorem Three dot Eight and Propositions Three dot Nine and Three dot Ten identify parameter families in which every residue occurs. The introduction credits Vsemirnov with examples in which the residue set is proper. An independent review for this import derived a finite membership criterion covering every admissible triple. The derivation uses Lucas’s theorem, recalled in Lemma Two dot One, and counts the states of digitwise multiplication in the prime base. Membership is equivalent to occurrence at a positive index strictly below the prime raised to twice the product of the prime and the two index multipliers. The Lean proof of the full classification is pending.",
+        "revision": "cd0ffc74b5ca3a1880e2bddbb7e914009a5005ba",
+        "sha256": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff"
+      },
+      "state": "ready",
+      "target_digest": "dc9a6175d5e5c1d7a09270e6f37690e2620e18fd9521cb3fac46d97710923174"
     }
   }
 }

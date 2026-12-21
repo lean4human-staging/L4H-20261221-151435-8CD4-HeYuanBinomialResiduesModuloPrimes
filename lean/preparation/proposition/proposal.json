@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a>b>0$ be integers and let $p$ be a prime with $p\\nmid a$. With both shifts zero, He and Yuan write\n$$\nA(a,b)=\\left\\{\\binom{an}{bn}\\bmod p : n\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\nDetermine $A(a,b)$ for every such triple $(a,b,p)$ by proving the following finite classification for each integer $0\\le r<p$.\n$$\nr\\in A(a,b)\n\\quad\\Longleftrightarrow\\quad\n\\exists m\\in\\mathbb{Z}_{>0}\\;\\left(m<p^{2abp}\\ \\land\\ \\binom{am}{bm}\\equiv r\\pmod p\\right).\n$$",
+      "id": "scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (a b p : ℕ), 0 < b → b < a → Nat.Prime p → ¬ (p ∣ a) →\n    ∀ (r : ℕ), r < p →\n      ((∃ n : ℕ, 0 < n ∧ Nat.choose (a * n) (b * n) % p = r) ↔\n        (∃ m : ℕ, 0 < m ∧ m < p ^ (2 * a * b * p) ∧\n          Nat.choose (a * m) (b * m) % p = r))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd0ffc74b5ca3a1880e2bddbb7e914009a5005ba",
+  "reading": {
+    "en": {
+      "contribution": "A finite membership test answers the unshifted question for every admissible triple.",
+      "credit": "He and Yuan posed the residue-set question in Problem 3.6.",
+      "motivation": "The finite membership criterion determines the full range of residues for every admissible choice of binomial indices and prime modulus, including cases outside the families treated in the article.",
+      "statement": "Let $a>b>0$ be integers and let $p$ be a prime with $p\\nmid a$. With both shifts zero, He and Yuan write\n$$\nA(a,b)=\\left\\{\\binom{an}{bn}\\bmod p : n\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\nDetermine $A(a,b)$ for every such triple $(a,b,p)$ by proving the following finite classification for each integer $0\\le r<p$.\n$$\nr\\in A(a,b)\n\\quad\\Longleftrightarrow\\quad\n\\exists m\\in\\mathbb{Z}_{>0}\\;\\left(m<p^{2abp}\\ \\land\\ \\binom{am}{bm}\\equiv r\\pmod p\\right).\n$$",
+      "title": "He and Yuan’s question on residues of binomial coefficients modulo a prime"
+    },
+    "zh": {
+      "contribution": "通过有限成员判据回答无移位情形下每组允许参数的问题。",
+      "credit": "何与袁在问题三点六中提出了剩余类集合的问题。",
+      "motivation": "有限成员判据确定每组允许的二项式指标与素数模数所对应的完整剩余类集合，也覆盖论文所处理参数族之外的情形。",
+      "statement": "设 $a>b>0$ 为整数，$p$ 为不整除 $a$ 的素数。两个平移量均为零时，He 与 Yuan 将剩余类集合记为\n$$\nA(a,b)=\\left\\{\\binom{an}{bn}\\bmod p : n\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\n对每组满足条件的 $(a,b,p)$，求出 $A(a,b)$。请证明对每个整数 $0\\le r<p$ 都成立的以下有限判据。\n$$\nr\\in A(a,b)\n\\quad\\Longleftrightarrow\\quad\n\\exists m\\in\\mathbb{Z}_{>0}\\;\\left(m<p^{2abp}\\ \\land\\ \\binom{am}{bm}\\equiv r\\pmod p\\right).\n$$",
+      "title": "He 与 Yuan 关于二项式系数模素数的剩余类问题"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20261221-151435-8CD4-HeYuanBinomialResiduesModuloPrimes",
+  "review_scope": {
+    "boundary_cases": "Zero remains a possible residue. The old counterexample with r equal to p is outside both directions.",
+    "correspondence": {
+      "conclusion": "Some positive index attains the residue exactly when a positive index strictly below the stated exponential bound attains it.",
+      "correspondence": "All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p. The residue inequality governs both directions of the membership test. Coprimality follows from primality and nondivisibility.",
+      "definitions": "Nat.choose implements the unshifted binomial coefficient. Both indices start at one and remainders use the same prime.",
+      "hypotheses": "The residue inequality governs both directions of the membership test. Coprimality follows from primality and nondivisibility.",
+      "reviewer": "site-review-jfEG5PFMMiZDGemuMIr-CPVXHgFPqu1_p7FDZUaDQ00",
+      "scope": "He and Yuan ask for the set in Problem 3.6. The finite test is the formalization's proposed characterization, not a theorem attributed to that paper.",
+      "source_statement": "Let $a>b>0$ be integers and let $p$ be a prime with $p\\nmid a$. With both shifts zero, He and Yuan write\n$$\nA(a,b)=\\left\\{\\binom{an}{bn}\\bmod p : n\\in\\mathbb{Z}_{>0}\\right\\}.\n$$\nDetermine $A(a,b)$ for every such triple $(a,b,p)$ by proving the following finite classification for each integer $0\\le r<p$.\n$$\nr\\in A(a,b)\n\\quad\\Longleftrightarrow\\quad\n\\exists m\\in\\mathbb{Z}_{>0}\\;\\left(m<p^{2abp}\\ \\land\\ \\binom{am}{bm}\\equiv r\\pmod p\\right).\n$$"
+    },
+    "dependencies": "The statement uses natural powers, remainders and binomial coefficients from Mathlib, with no result imported from another proof.",
+    "domains": "All natural a,b,p with a>b>0, prime p not dividing a, and every natural residue representative r below p.",
+    "nonvacuity": "Take a equal to three, b equal to one and p equal to two. The first index already attains residue one.",
+    "preparer": "site-publication-cd0ffc74b5ca3a1880e2bddbb7e914009a5005ba",
+    "reviewer": "site-review-jfEG5PFMMiZDGemuMIr-CPVXHgFPqu1_p7FDZUaDQ00",
+    "source_sha256": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff",
+    "target_digest": "dc9a6175d5e5c1d7a09270e6f37690e2620e18fd9521cb3fac46d97710923174"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yuqing He",
+      "Pingzhi Yuan"
+    ],
+    "locator": "Problem Three dot Six on printed page four hundred thirty-eight. The definition is at the beginning of Section Three on the preceding page.",
+    "path": "README.md",
+    "prior_credit": "He and Yuan establish multiplicative closure and occurrence of zero in Section Three. Their Theorem Three dot Eight and Propositions Three dot Nine and Three dot Ten identify parameter families in which every residue occurs. The introduction credits Vsemirnov with examples in which the residue set is proper. An independent review for this import derived a finite membership criterion covering every admissible triple. The derivation uses Lucas’s theorem, recalled in Lemma Two dot One, and counts the states of digitwise multiplication in the prime base. Membership is equivalent to occurrence at a positive index strictly below the prime raised to twice the product of the prime and the two index multipliers. The Lean proof of the full classification is pending.",
+    "revision": "cd0ffc74b5ca3a1880e2bddbb7e914009a5005ba",
+    "sha256": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff"
+  },
+  "source_digest": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff",
+  "sources": {
+    "README.md": {
+      "sha256": "998fce7aafd5de3b105253f4ae229e6e2848a3da02cf3aa14a1d6a333a2963ff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b p : ℕ), 0 < b → b < a → Nat.Prime p → ¬ (p ∣ a) →\n    ∀ (r : ℕ), r < p →\n      ((∃ n : ℕ, 0 < n ∧ Nat.choose (a * n) (b * n) % p = r) ↔\n        (∃ m : ℕ, 0 < m ∧ m < p ^ (2 * a * b * p) ∧\n          Nat.choose (a * m) (b * m) % p = r))\n",
+    "state": "preparing",
+    "target_digest": "dc9a6175d5e5c1d7a09270e6f37690e2620e18fd9521cb3fac46d97710923174"
+  },
+  "target_id": "proposition"
+}
